@@ -83,12 +83,13 @@ struct Durum: Sendable {
         return oturum == nil ? "Normal uyku" : "Uyanık"
     }
 
+    /// Süreli oturumda iki satır: kalan süre ve bitiş saati.
     func altBaslik(_ simdi: Date, dilim: TimeZone = .current) -> String {
         let kalan = oturum?.kalan(simdi).map { "\(Bicim.kalan($0)) kaldı" }
-        if kapakModu { return ["Kapak modu açık", kalan].compactMap { $0 }.joined(separator: " · ") }
+        if kapakModu { return ["Kapak modu açık", kalan].compactMap { $0 }.joined(separator: "\n") }
         guard let oturum else { return "Mac kendi ayarlarına göre uyur" }
         guard let kalan, let bitis = oturum.bitis else { return "Sen durdurana kadar" }
-        return "\(kalan) · \(Bicim.kadar(Bicim.saat(bitis, dilim: dilim)))"
+        return "\(kalan)\n\(Bicim.kadar(Bicim.saat(bitis, dilim: dilim)))"
     }
 
     var simge: String {

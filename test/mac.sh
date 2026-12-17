@@ -47,8 +47,8 @@ kapat
 bekle 5 iddia_yok && iyi "kapanınca iddia bırakılır" || kotu "iddia kaldı"
 
 echo "Süre bitimi"
-# 30 dakikalık oturumun bitmesine 10 sn kala sürdürülür.
-defaults write $ID surecekOturum -dict dakika -float 30 baslangic -float $(($(date +%s) - 1790))
+# 30 dakikalık oturumun bitmesine 12 sn kala sürdürülür.
+defaults write $ID surecekOturum -dict dakika -int 30 baslangic -int $(($(date +%s) - 1788))
 open -n "$P"
 bekle 6 iddia && iyi "yarım kalan oturum sürdürüldü" || kotu "oturum sürdürülmedi"
 bekle 15 iddia_yok && iyi "süre bitince iddia bırakıldı" || kotu "süre bitti ama iddia duruyor"

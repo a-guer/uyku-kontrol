@@ -21,7 +21,7 @@ struct Panel: View {
             SureSecici(d: d)
             KapakKarti(d: d)
             if let yeni = d.yeniSurum {
-                Serit(simge: "sparkles", renk: .accentColor, metin: "Uyku Kontrol \(yeni) kuruldu") {
+                Serit(simge: "sparkles", renk: .accentColor, metin: "Sürüm \(yeni) kuruldu") {
                     Button("Yeniden başlat") { d.yenidenBaslat() }.controlSize(.small)
                 }
             }
@@ -73,8 +73,11 @@ private struct Kahraman: View {
                     if d.oturum != nil {
                         Button { d.durdur() } label: {
                             Label("Durdur", systemImage: "stop.fill").font(.callout.weight(.medium))
+                                .padding(.horizontal, 12).padding(.vertical, 5)
+                                .contentShape(.capsule)
                         }
-                        .buttonStyle(.glass)
+                        .buttonStyle(.plain)
+                        .glassEffect(.clear.tint(.white.opacity(0.12)).interactive(), in: .capsule)
                         .keyboardShortcut(".", modifiers: .command)
                         .help("Uyanık tutmayı bırak (⌘.)")
                         .padding(.top, 5)
@@ -382,6 +385,7 @@ private struct AltCubuk: View {
             Text(Denetleyici.surum).foregroundStyle(.tertiary).monospacedDigit()
                 .accessibilityLabel("Sürüm \(Denetleyici.surum)")
             Button("Çıkış", action: cik)
+                .tint(.primary)
                 .keyboardShortcut("q", modifiers: .command)
                 .help("Uyku Kontrol'den çık (⌘Q)")
         }
