@@ -1,3 +1,8 @@
+# Uyku Kontrol 2.0.1
+
+- Panel kapandıktan sonra arka planda çizilmeyi sürdürmüyor: boşta işlemci kullanımı ~%16'dan %0'a,
+  bellek 84 MB'tan 33 MB'a indi (Apple M5, macOS 27.2).
+
 # Uyku Kontrol 2.0.0
 
 macOS 27 Golden Gate için yenilendi (macOS 26 ve sonrası).

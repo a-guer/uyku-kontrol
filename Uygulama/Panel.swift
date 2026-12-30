@@ -56,7 +56,7 @@ private struct Kahraman: View {
     private var bicim: RoundedRectangle { RoundedRectangle(cornerRadius: 20, style: .continuous) }
 
     var body: some View {
-        // Saniyede bir: kalan süre ve halka. Panel kapalıyken görünüm yok, iş de yok.
+        // Saniyede bir: kalan süre ve halka. Panel kapanınca Temsilci içeriği bırakır, iş de durur.
         TimelineView(.periodic(from: .now, by: 1)) { an in
             let durum = d.durum
             HStack(spacing: 16) {

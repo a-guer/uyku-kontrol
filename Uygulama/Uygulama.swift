@@ -35,7 +35,7 @@ enum Giris {
 }
 
 @MainActor
-final class Temsilci: NSObject, NSApplicationDelegate {
+final class Temsilci: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private let d = Denetleyici()
     private let pencere = NSPopover()
     private var oge: NSStatusItem!
@@ -46,9 +46,7 @@ final class Temsilci: NSObject, NSApplicationDelegate {
         oge.button?.target = self
         oge.button?.action = #selector(paneliDegistir)
         pencere.behavior = .transient
-        let icerik = NSHostingController(rootView: Panel(d: d, cik: { [weak self] in self?.cikisiSor() }))
-        icerik.sizingOptions = .preferredContentSize
-        pencere.contentViewController = icerik
+        pencere.delegate = self
 
         d.degisti = { [weak self] in self?.simgeyiGuncelle() }
         simgeyiGuncelle()
@@ -98,9 +96,18 @@ final class Temsilci: NSObject, NSApplicationDelegate {
     private func paneliAc() {
         guard !pencere.isShown, let dugme = oge?.button else { return }
         NSApp.activate()
+        let icerik = NSHostingController(rootView: Panel(d: d, cik: { [weak self] in self?.cikisiSor() }))
+        icerik.sizingOptions = .preferredContentSize
+        pencere.contentViewController = icerik
         pencere.show(relativeTo: dugme.bounds, of: dugme, preferredEdge: .minY)
         pencere.contentViewController?.view.window?.makeKey()
         Task { await d.tazele() }
+    }
+
+    /// NSPopover kapanınca içeriğini bırakmaz; SwiftUI görünmeyen dumanı ve yıldızları çizmeyi
+    /// sürdürür (sürekli ~%12 işlemci). İçerik burada bırakılır, her açılışta yeniden kurulur.
+    func popoverDidClose(_ notification: Notification) {
+        pencere.contentViewController = nil
     }
 
     // MARK: Çıkış

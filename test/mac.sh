@@ -46,6 +46,16 @@ iddia && iyi "ilk kopyanın iddiası sürüyor" || kotu "iddia düştü"
 kapat
 bekle 5 iddia_yok && iyi "kapanınca iddia bırakılır" || kotu "iddia kaldı"
 
+echo "Panel kapalıyken yük"
+# 2.0.0'da kapanan panel görünmeden çizilmeyi sürdürüyordu (%12-16 işlemci).
+sure() { ps -o time= -p "$1" | awk -F'[:.]' '{print ($1 * 60 + $2) * 100 + $3}'; }
+open -n "$P" --args --uyanik 120 --panel; sleep 4
+open -a Finder; sleep 3
+p=$(pgrep -x UykuKontrol); once=$(sure "$p"); sleep 10; sonra=$(sure "$p")
+yuk=$(( (sonra - once) / 10 ))
+(( yuk < 3 )) && iyi "panel kapanınca işlemci boşta (%$yuk)" || kotu "panel kapalı ama işlemci %$yuk"
+kapat
+
 echo "Süre bitimi"
 # 30 dakikalık oturumun bitmesine 12 sn kala sürdürülür.
 defaults write $ID surecekOturum -dict dakika -int 30 baslangic -int $(($(date +%s) - 1788))
